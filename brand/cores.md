@@ -51,3 +51,19 @@ Ao criar um novo par de cores, confira se texto normal tem pelo menos 4.5:1 e te
 A landing page usa **só o tema escuro** (`data-theme="dark"` no `<html>`). O fundo escuro ficou mais profundo (quase preto) para destacar a cena 3D e os brilhos de menta. Os valores claros continuam nos tokens para peças impressas e materiais em fundo claro.
 
 Por padrão, os componentes seguem o tema do sistema (`prefers-color-scheme`). Para forçar um tema, defina `data-theme="light"` ou `data-theme="dark"` no `<html>`. Os componentes usam só os tokens, então mudam sozinhos.
+
+## Revisão da paleta no reposicionamento (dez/2026)
+
+O briefing do reposicionamento sugeriu uma paleta de referência. Comparada com os tokens atuais do tema escuro:
+
+| Papel | Sugerido | Atual | Decisão |
+| --- | --- | --- | --- |
+| Fundo principal | `#0A1119` | `surface` `#070B12` | Mantido. Diferença mínima; o fundo mais profundo destaca a cena 3D. |
+| Superfícies | `#131E29` | `surface-raised` `#0E1522` | Mantido, pelo mesmo motivo e para não mudar os contrastes verificados. |
+| Primária | `#19C7A3` | `menta` `#14C9A1` | Mantido. É a cor fixa do colchete nos SVGs do logo, que não muda. |
+| Destaque luminoso | `#83F5D8` | `menta-forte` `#3DE3BC` | Mantido. Já cumpre o papel de destaque em texto (11.6:1). |
+| Complementar | `#6485F5` | — | **Não adotada.** Um azul ao lado da menta abriria espaço para gradientes azul-roxo, proibidos pela marca. O acento humano continua sendo o coral, em pouca quantidade. |
+| Texto principal | `#F1F5F9` | `ink` `#EEF3F6` | Mantido. |
+| Texto secundário | `#98A6B7` | `ink-muted` `#9AA6B8` | Mantido. |
+
+Conclusão: a paleta atual já corresponde à direção sugerida e permanece coerente com o logo. O reposicionamento mudou o **uso** da cor (interfaces de software, selos de status, menta como sinal de "em funcionamento"), não os valores.

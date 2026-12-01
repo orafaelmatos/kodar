@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { MotionDirector } from "@/components/layout/MotionDirector";
 import { site, whatsappUrl } from "@/config/site";
+import { trackProps } from "@/lib/analytics";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,7 +45,7 @@ export function Header() {
         <a href="#inicio" aria-label="Kodar, voltar ao início" onClick={() => setIsOpen(false)}>
           <Logo variant="wordmark" tone="negative" className="h-7 w-auto" />
         </a>
-        <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Navegação principal" className="header-nav hidden items-center gap-1 lg:flex">
           {site.nav.map((item) => (
             <a key={item.href} href={item.href} className="nav-link text-body-s">
               {item.label}
@@ -58,8 +59,9 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             className="header-cta hidden text-body-s font-semibold sm:inline-flex"
+            {...trackProps("cta_click", "header")}
           >
-            Conte seu projeto
+            {site.cta.primary}
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <button
@@ -81,14 +83,13 @@ export function Header() {
         hidden={!isOpen}
         className="mobile-nav lg:hidden"
       >
-        {site.nav.map((item, index) => (
+        {site.nav.map((item) => (
           <a
             key={item.href}
             href={item.href}
             className="font-display text-heading"
             onClick={() => setIsOpen(false)}
           >
-            <span className="label text-menta-forte">0{index + 1}</span>
             {item.label}
           </a>
         ))}
@@ -96,10 +97,11 @@ export function Header() {
           href={whatsappUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="header-cta mt-4 justify-center text-body font-semibold"
+          className="header-cta mt-4 justify-center text-body-s font-semibold"
           onClick={() => setIsOpen(false)}
+          {...trackProps("cta_click", "mobile-nav")}
         >
-          Conte seu projeto
+          {site.cta.primary}
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </nav>

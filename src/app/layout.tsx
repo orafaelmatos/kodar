@@ -6,24 +6,26 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.slogan}`,
-    template: `%s · ${site.name}`,
+    default: site.seo.title,
+    template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description: site.seo.description,
+  applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: site.locale,
     siteName: site.name,
-    title: `${site.name} · ${site.slogan}`,
-    description: site.description,
+    title: site.seo.title,
+    description: site.seo.description,
     url: site.url,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} · ${site.slogan}`,
-    description: site.description,
+    title: site.seo.title,
+    description: site.seo.description,
   },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

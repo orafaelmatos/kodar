@@ -1,0 +1,1031 @@
+/*
+ * Interfaces ilustrativas dos pilares de soluções (src/components/mockups/ProductMockups.tsx).
+ * Só variáveis da marca. As medidas internas usam `em` sobre 1.45cqw para escalar com o palco.
+ * Animações pausam com `html[data-motion="paused"]` (globals.css).
+ */
+@layer components {
+  /* ---------- Mockups dos produtos ---------- */
+  .mock-stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+  }
+  .mock-window {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  .mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-inline: 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .mock-bar > span {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+  }
+  .mock-bar p {
+    margin-inline: auto;
+    font-size: 10px;
+    color: var(--ink-muted);
+    transform: translateX(-12px);
+  }
+  .mock-line {
+    display: block;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
+  }
+  .mock-chip {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--nevoa);
+    color: var(--menta-forte);
+    font-size: 10px;
+    line-height: 16px;
+  }
+  .mock-cta {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--menta);
+    color: var(--on-brand);
+    font-size: 11px;
+    font-weight: 700;
+    animation: mock-press 6s ease-in-out infinite;
+  }
+  .mock-cta-pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--menta);
+    animation: ring 2.4s ease-out infinite;
+  }
+  .mock-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--papel);
+    fill: var(--surface);
+    animation: mock-cursor 6s ease-in-out infinite;
+  }
+  .mock-toast {
+    position: absolute;
+    right: 5%;
+    bottom: 12%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    font-size: 12px;
+    line-height: 1.3;
+    animation: mock-toast 6s ease-in-out infinite;
+  }
+  .mock-toast p {
+    font-weight: 600;
+  }
+  .mock-toast small {
+    color: var(--ink-muted);
+  }
+  .mock-toast-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    background: var(--menta);
+    color: var(--on-brand);
+    font-family: --theme(--font-mono);
+    font-weight: 800;
+  }
+
+  /* Gestão e eficiência: sistema com quatro telas */
+  .mock-system {
+    width: 92%;
+    transform: rotateX(8deg) rotateY(10deg);
+    animation: mock-float 9s ease-in-out infinite;
+  }
+  .mock-system-body {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    min-height: 300px;
+  }
+  .mock-system-nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 8px;
+    border-right: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .mock-system-logo {
+    width: 22px;
+    height: 22px;
+    margin: 0 0 12px 8px;
+    border-radius: 6px;
+  }
+  .mock-system-nav p {
+    position: relative;
+    z-index: 1;
+    height: 28px;
+    padding-inline: 10px;
+    font-size: 12px;
+    line-height: 28px;
+    color: var(--ink-muted);
+    animation: tab-text 16s infinite;
+    animation-delay: calc(var(--tab) * 4s);
+  }
+  .mock-system-indicator {
+    position: absolute;
+    top: 46px;
+    left: 8px;
+    right: 8px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--nevoa);
+    animation: tab-indicator 16s infinite;
+  }
+  .mock-system-views {
+    position: relative;
+  }
+  .mock-view {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    opacity: 0;
+    animation: tab-view 16s infinite;
+    animation-delay: calc(var(--tab) * 4s);
+  }
+  .mock-view header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mock-view header p {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .mock-kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    flex: 1;
+  }
+  .mock-kanban > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--surface-raised);
+  }
+  .mock-kanban small {
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .mock-kanban span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .mock-kanban span.is-won {
+    border-color: var(--menta);
+  }
+  .mock-table > div {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    align-items: center;
+    padding-block: 9px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .mock-table span:last-child {
+    width: fit-content;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .mock-table .is-ok {
+    background: var(--nevoa);
+    color: var(--menta-forte);
+  }
+  .mock-table .is-alert {
+    background: color-mix(in oklab, var(--coral) 16%, transparent);
+    color: var(--coral-forte);
+  }
+  .mock-bars {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 160px;
+    padding-top: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mock-bars span {
+    flex: 1;
+    height: var(--value);
+    border-radius: 6px 6px 0 0;
+    background: color-mix(in oklab, var(--menta) 85%, transparent);
+  }
+  .mock-bars span:last-child {
+    background: var(--menta);
+  }
+
+  /* Vendas e crescimento: loja online (marca fictícia) */
+  .show-sales,
+  .show-app,
+  .show-flow {
+    font-size: 1.45cqw;
+  }
+  .sl-window {
+    position: relative;
+    width: 76%;
+    margin-right: 12%;
+    transform: rotateX(8deg) rotateY(-12deg);
+    animation: mock-float 8s ease-in-out infinite;
+  }
+  .sl-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    padding: 1.6em 1.8em 1.4em;
+    background:
+      radial-gradient(
+        60% 80% at 85% 40%,
+        color-mix(in oklab, var(--menta) 10%, transparent),
+        transparent 70%
+      ),
+      var(--surface);
+  }
+  .sl-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.4em;
+    font-size: 0.85em;
+    color: var(--ink-muted);
+  }
+  .sl-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-right: auto;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sl-logo i {
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 0.35em;
+    background: var(--menta);
+  }
+  .sl-nav-cta,
+  .sl-ghost {
+    padding: 0.4em 1em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+  }
+  .sl-hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 1.2em;
+  }
+  .sl-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+  }
+  .sl-copy .mock-chip {
+    font-size: 0.75em;
+    line-height: 1.6;
+  }
+  .sl-title {
+    font-size: 2.3em;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .sl-text {
+    font-size: 0.95em;
+    color: var(--ink-muted);
+  }
+  .sl-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: 0.85em;
+  }
+  .sl-actions .mock-cta {
+    margin: 0;
+    padding: 0.7em 1.1em;
+    font-size: 1em;
+  }
+  .sl-actions .sl-ghost {
+    padding: 0.7em 1.1em;
+  }
+  .sl-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+  }
+  .sl-orb {
+    width: 58%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 28%,
+      var(--papel) 0,
+      var(--menta) 16%,
+      color-mix(in oklab, var(--menta) 35%, var(--noite)) 52%,
+      var(--noite) 82%
+    );
+    animation: orb-float 6s ease-in-out infinite;
+  }
+  .sl-ring {
+    position: absolute;
+    inset: 4%;
+    border: 1px solid color-mix(in oklab, var(--menta) 35%, transparent);
+    border-radius: 50%;
+    animation: spin 18s linear infinite;
+  }
+  .sl-ring::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--menta);
+  }
+  .sl-ring-2 {
+    inset: 16%;
+    animation-duration: 12s;
+    animation-direction: reverse;
+  }
+  .show-sales .mock-cursor {
+    width: 2.2em;
+    height: 2.2em;
+    animation-name: sl-cursor;
+  }
+  .sl-phone {
+    position: absolute;
+    right: 5%;
+    bottom: 7%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    width: 19%;
+    aspect-ratio: 9 / 18;
+    padding: 2.2em 0.9em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: 1.6em;
+    background: var(--surface);
+    font-size: 0.9em;
+    transform: translateZ(80px) rotateY(-12deg);
+    animation: mock-float 7s ease-in-out infinite reverse;
+  }
+  .sl-phone-notch {
+    position: absolute;
+    top: 0.7em;
+    left: 50%;
+    width: 35%;
+    height: 0.9em;
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    translate: -50% 0;
+  }
+  .sl-phone-cta {
+    margin-top: auto;
+    padding: 0.6em;
+    border-radius: var(--radius-pill);
+    background: var(--menta);
+    color: var(--on-brand);
+    font-size: 0.8em;
+    font-weight: 700;
+    text-align: center;
+  }
+  .show-sales .mock-toast {
+    right: auto;
+    bottom: 6%;
+    left: 4%;
+  }
+  .sl-nav-cta svg {
+    display: inline;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.3em;
+    vertical-align: -0.15em;
+  }
+  .sl-catalog {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8em;
+    padding-top: 1em;
+    border-top: 1px solid var(--line);
+  }
+  .sl-catalog span {
+    display: grid;
+    grid-template-columns: 2.2em 1fr;
+    align-items: center;
+    column-gap: 0.6em;
+    padding: 0.5em;
+    border: 1px solid var(--line);
+    border-radius: 0.6em;
+    background: var(--surface-raised);
+    font-size: 0.8em;
+  }
+  .sl-catalog i {
+    grid-row: span 2;
+    aspect-ratio: 1;
+    border-radius: 0.4em;
+    background: radial-gradient(circle at 35% 30%, var(--papel) 0, var(--menta) 24%, var(--noite) 80%);
+  }
+  .sl-catalog small {
+    color: var(--menta-forte);
+  }
+  .sl-phone small.label {
+    font-size: 0.7em;
+    color: var(--ink-muted);
+  }
+  .sl-phone-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    font-size: 0.8em;
+  }
+  .sl-phone-stage i {
+    height: 0.45em;
+    border-radius: var(--radius-pill);
+    background: var(--menta);
+    transform-origin: left;
+    scale: calc(1 - var(--s) * 0.3) 1;
+    opacity: calc(1 - var(--s) * 0.25);
+  }
+
+  /* Gestão documental (tela do sistema) */
+  .mock-docs > div {
+    grid-template-columns: 1fr auto;
+  }
+  .mock-docs span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mock-docs svg {
+    width: 14px;
+    height: 14px;
+    color: var(--menta-forte);
+  }
+
+  /* Produtos digitais: plataforma SaaS + aplicativo */
+  .ap-window {
+    position: relative;
+    width: 74%;
+    margin-right: 14%;
+    transform: rotateX(8deg) rotateY(12deg);
+    animation: mock-float 8s ease-in-out infinite;
+  }
+  .ap-body {
+    display: grid;
+    grid-template-columns: 3.4em 1fr;
+    min-height: 22em;
+    background: var(--surface);
+  }
+  .ap-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+    padding-block: 1em;
+    border-right: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .ap-side .mock-system-logo {
+    margin: 0 0 0.6em;
+  }
+  .ap-side i {
+    width: 1.4em;
+    height: 1.4em;
+    border-radius: 0.4em;
+    background: var(--line);
+  }
+  .ap-side i.is-active {
+    background: var(--nevoa);
+    box-shadow: inset 0 0 0 1px var(--menta);
+  }
+  .ap-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    padding: 1.4em 1.6em;
+  }
+  .ap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ap-head p {
+    font-size: 1.15em;
+    font-weight: 600;
+  }
+  .ap-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8em;
+  }
+  .ap-kpis span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    padding: 0.8em;
+    border: 1px solid var(--line);
+    border-radius: 0.7em;
+    background: var(--surface-raised);
+  }
+  .ap-kpis small {
+    font-size: 0.75em;
+    color: var(--ink-muted);
+  }
+  .ap-kpis b {
+    font-size: 1.5em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .ap-chart {
+    width: 100%;
+    height: 7em;
+    overflow: visible;
+  }
+  .ap-chart path:first-child {
+    fill: none;
+    stroke: var(--menta);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 400;
+    animation: ap-draw 7s ease-in-out infinite;
+  }
+  .ap-chart path:last-child {
+    fill: color-mix(in oklab, var(--menta) 14%, transparent);
+    stroke: none;
+  }
+  .ap-phone {
+    position: absolute;
+    right: 6%;
+    bottom: 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    width: 26%;
+    aspect-ratio: 9 / 17;
+    padding: 2.2em 1em 1em;
+    border: 1px solid var(--line);
+    border-radius: 1.8em;
+    background: var(--surface);
+    font-size: 0.95em;
+    transform: translateZ(90px) rotateY(-10deg);
+    animation: mock-float 7s ease-in-out infinite reverse;
+  }
+  .ap-phone-title {
+    font-size: 1.15em;
+    font-weight: 500;
+  }
+  .ap-phone > small {
+    margin-top: -0.4em;
+    font-size: 0.7em;
+    color: var(--ink-muted);
+  }
+  .ap-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55em;
+    margin-top: 0.4em;
+    font-size: 0.75em;
+    color: var(--ink-muted);
+  }
+  .ap-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .ap-steps svg {
+    flex-shrink: 0;
+    width: 1.3em;
+    height: 1.3em;
+    color: var(--line);
+  }
+  .ap-steps .is-done {
+    color: var(--ink);
+  }
+  .ap-steps .is-done svg {
+    color: var(--menta);
+  }
+  .ap-steps li:nth-child(3) svg {
+    animation: ap-step 7s ease-in-out infinite;
+  }
+  .ap-toast {
+    right: auto;
+    bottom: 8%;
+    left: 4%;
+  }
+  .mock-toast-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Automação e inteligência: fluxo entre sistemas */
+  .fl-board {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6em;
+    width: 84%;
+    padding: 1.6em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    transform: rotateX(10deg) rotateY(-8deg);
+    animation: mock-float 9s ease-in-out infinite;
+  }
+  .fl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    font-size: 1.05em;
+    font-weight: 600;
+  }
+  .fl-nodes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2em;
+  }
+  .fl-nodes::before,
+  .fl-nodes::after {
+    content: "";
+    position: absolute;
+    top: 1.9em;
+    left: 12.5%;
+    height: 2px;
+  }
+  .fl-nodes::before {
+    right: 12.5%;
+    background: var(--line);
+  }
+  .fl-nodes::after {
+    width: 18%;
+    background: linear-gradient(to right, transparent, var(--menta), transparent);
+    animation: fl-pulse 4s linear infinite;
+  }
+  .fl-nodes li {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    text-align: center;
+  }
+  .fl-icon {
+    display: grid;
+    place-items: center;
+    width: 3.8em;
+    height: 3.8em;
+    margin-bottom: 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 1em;
+    background: var(--surface-raised);
+    color: var(--ink-muted);
+    animation: fl-node 4s ease-in-out infinite;
+    animation-delay: calc(var(--n) * 0.8s);
+  }
+  .fl-icon svg {
+    width: 1.6em;
+    height: 1.6em;
+  }
+  .fl-nodes b {
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+  .fl-nodes small {
+    font-size: 0.72em;
+    color: var(--ink-muted);
+  }
+  .fl-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    padding: 1em 1.2em;
+    border-radius: 0.8em;
+    background: var(--surface-raised);
+    font-size: 0.8em;
+    color: var(--ink-muted);
+  }
+  .fl-log p {
+    display: flex;
+    gap: 1em;
+    animation: fl-log 8s ease-in-out infinite;
+    animation-delay: calc(var(--l) * 0.8s);
+  }
+  .fl-log span {
+    color: var(--menta-forte);
+  }
+  .fl-assistant {
+    position: absolute;
+    right: 4%;
+    bottom: 6%;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    max-width: 46%;
+    padding: 0.8em 1em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    font-size: 0.95em;
+    line-height: 1.3;
+    animation: mock-toast 8s ease-in-out infinite;
+  }
+  .fl-assistant p {
+    font-weight: 600;
+  }
+  .fl-assistant small {
+    color: var(--ink-muted);
+  }
+  .fl-assistant .mock-toast-icon {
+    flex-shrink: 0;
+  }
+}
+
+@keyframes ap-draw {
+  0% {
+    stroke-dashoffset: 400;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ap-step {
+  0%,
+  50% {
+    color: var(--line);
+  }
+  60%,
+  100% {
+    color: var(--menta);
+  }
+}
+@keyframes fl-pulse {
+  from {
+    left: 12.5%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 70%;
+    opacity: 0;
+  }
+}
+@keyframes fl-node {
+  0%,
+  30%,
+  100% {
+    border-color: var(--line);
+    color: var(--ink-muted);
+  }
+  12% {
+    border-color: var(--menta);
+    color: var(--menta-forte);
+  }
+}
+@keyframes fl-log {
+  0%,
+  5% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  15%,
+  85% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Palcos estreitos (celular): o sistema compacta o menu lateral e as tabelas. */
+@container (max-width: 480px) {
+  .mock-system-body {
+    grid-template-columns: 76px 1fr;
+    min-height: 240px;
+  }
+  .mock-system-nav p {
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+  .mock-view {
+    padding: 10px;
+  }
+  .mock-view header p {
+    font-size: 13px;
+  }
+  .mock-table > div {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .mock-table span:last-child {
+    padding-inline: 6px;
+    font-size: 9px;
+  }
+  .mock-kanban span {
+    font-size: 9px;
+  }
+}
+
+/* Movimento reduzido: cada interface mostra o primeiro quadro, sem ciclo. */
+@media (prefers-reduced-motion: reduce) {
+  .mock-view:first-child,
+  .mock-toast,
+  .fl-assistant,
+  .fl-log p {
+    opacity: 1;
+  }
+  .mock-cursor {
+    display: none;
+  }
+}
+
+/* ---------- Animações das interfaces ---------- */
+@keyframes mock-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes mock-press {
+  0%,
+  44%,
+  52%,
+  100% {
+    scale: 1;
+  }
+  48% {
+    scale: 0.92;
+  }
+}
+@keyframes mock-cursor {
+  0%,
+  10% {
+    transform: translate(520%, 900%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  44%,
+  52% {
+    transform: translate(180%, 640%);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(180%, 640%) scale(0.85);
+  }
+  80%,
+  100% {
+    transform: translate(620%, 980%);
+    opacity: 0;
+  }
+}
+@keyframes mock-toast {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 60px) scale(0.94);
+  }
+  56%,
+  90% {
+    opacity: 1;
+    transform: translate3d(0, 0, 60px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 60px);
+  }
+}
+@keyframes tab-view {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  3%,
+  22% {
+    opacity: 1;
+    transform: none;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes tab-text {
+  0%,
+  23% {
+    color: var(--menta-forte);
+  }
+  25%,
+  100% {
+    color: var(--ink-muted);
+  }
+}
+@keyframes tab-indicator {
+  0%,
+  23% {
+    transform: translateY(0);
+  }
+  25%,
+  48% {
+    transform: translateY(34px);
+  }
+  50%,
+  73% {
+    transform: translateY(68px);
+  }
+  75%,
+  98% {
+    transform: translateY(102px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes sl-cursor {
+  0%,
+  10% {
+    transform: translate(36em, 30em);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  44%,
+  52% {
+    transform: translate(8em, 19.5em);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(8em, 19.5em) scale(0.85);
+  }
+  80%,
+  100% {
+    transform: translate(38em, 32em);
+    opacity: 0;
+  }
+}
+@keyframes orb-float {
+  50% {
+    translate: 0 -4%;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}

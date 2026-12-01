@@ -43,6 +43,6 @@ No código: `<Chevrons count={4} className="absolute -right-6 h-28" />` (`src/co
 
 ## Layout
 
-- Largura máxima do conteúdo: 1120px. Margem lateral de 16px no celular e 32px do tablet em diante.
-- Alterne seções claras (`surface`) e escuras (`noite`) para dar ritmo.
+- Largura máxima do conteúdo: 1200px (`--layout-container`); topo até 1280px (`--layout-header`); parágrafos até 40rem (`--layout-text`). Margem lateral de 16px no celular e 32px do tablet em diante.
+- Na landing (tema escuro), o ritmo vem da alternância de layouts e de painéis `surface-raised` com brilho radial, não de faixas claras. Em peças de tema claro, alterne `surface` e `noite`.
 - Um único botão primário (`menta`) por tela.

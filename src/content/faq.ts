@@ -1,39 +1,63 @@
+/**
+ * Perguntas frequentes (#duvidas e JSON-LD FAQPage).
+ * Respostas seguem docs/MODELO-COMERCIAL.md: sem preços, prazos fixos ou condições não definidas.
+ */
 export type FaqItem = { question: string; answer: string };
 
 export const faq: readonly FaqItem[] = [
   {
-    question: "Quanto custa um projeto?",
+    question: "Preciso saber exatamente qual sistema quero desenvolver?",
     answer:
-      "Depende do que você precisa: uma landing page, um site completo ou um sistema. Depois de uma conversa rápida sobre o seu negócio, a gente envia uma proposta com o que será entregue, o prazo e o investimento. A primeira conversa é sem compromisso.",
+      "Não. Muitos projetos começam com um problema ou uma ideia ainda solta. Na primeira conversa, a gente entende o seu contexto e ajuda a definir o que faz sentido construir, inclusive quando uma solução mais simples já resolve.",
   },
   {
-    question: "Por que não usar um construtor de sites pronto?",
+    question: "Que tipos de software a Kodar desenvolve?",
     answer:
-      "Construtores entregam o mesmo modelo para milhares de empresas, com código pesado e preso à plataforma. A gente desenha do zero para a sua marca e programa um site leve, rápido e seu. Isso aparece na primeira impressão do cliente e na quantidade de contatos que o site gera.",
+      "Sistemas de gestão, ERP e CRM, dashboards, portais, plataformas SaaS, aplicativos, e-commerce, sites, automações, integrações entre sistemas e soluções com IA. O ponto de partida é a necessidade do negócio, não o tipo de software.",
   },
   {
-    question: "Como vocês fazem o site trazer clientes?",
+    question: "Quanto custa desenvolver um sistema?",
     answer:
-      "Cada seção tem uma função: explicar o que você faz em poucos segundos, mostrar provas, tirar dúvidas e levar ao contato. Junto disso, a gente cuida da velocidade, da estrutura para o Google e da medição, para saber de onde vêm os contatos e o que melhorar.",
+      "Depende do escopo, da complexidade e da infraestrutura que o projeto pede. Depois de entender o que você precisa, a gente apresenta uma proposta com o que será entregue, as etapas e o investimento. A primeira conversa é sem compromisso.",
   },
   {
-    question: "Que tipo de sistema vocês desenvolvem?",
+    question: "Como funciona o pagamento pelo desenvolvimento?",
     answer:
-      "O que o seu processo pedir: CRM para acompanhar vendas, ERP com estoque e financeiro, portal do cliente, agendamento online, painéis de gestão e integrações com as ferramentas que você já usa. Tudo desenhado a partir de como a sua empresa trabalha.",
+      "Em geral, existe um investimento inicial de implementação, que cobre entendimento, planejamento, desenvolvimento e implantação. As condições de pagamento ficam definidas na proposta de cada projeto.",
   },
   {
-    question: "Preciso entender de tecnologia?",
+    question: "Existe uma mensalidade após a implantação?",
     answer:
-      "Não. Você conta como sua empresa funciona e o que quer melhorar. A parte técnica é com a gente, e cada decisão é explicada em português claro.",
+      "Na maioria dos projetos, sim. A mensalidade cobre a continuidade da operação, como hospedagem, infraestrutura, suporte e manutenção, de acordo com o que for contratado. Assim o software continua funcionando e você tem a quem recorrer.",
   },
   {
-    question: "E depois que o projeto é entregue?",
+    question: "O que está incluído na manutenção?",
     answer:
-      "O site ou sistema é seu. A gente orienta no uso e combina suporte, ajustes e melhorias. As condições de acompanhamento ficam definidas na proposta do seu projeto.",
+      "Depende do contrato. Costuma incluir hospedagem, monitoramento, correções, atualizações previstas e acompanhamento técnico. Novas funcionalidades, integrações e ampliações de escopo são combinadas à parte.",
   },
   {
-    question: "Vocês atendem empresas de qualquer cidade?",
+    question: "Quanto tempo leva para desenvolver um projeto?",
     answer:
-      "Sim. O atendimento é remoto para empresas de todo o Brasil, com conversas pelo WhatsApp e reuniões por vídeo quando precisar.",
+      "Varia com o tamanho e a complexidade. O prazo e as etapas ficam definidos no planejamento, antes do início, e você acompanha a evolução durante o desenvolvimento.",
+  },
+  {
+    question: "Vocês conseguem integrar com sistemas que minha empresa já utiliza?",
+    answer:
+      "Em muitos casos, sim. A integração depende de como cada ferramenta permite a conexão, por exemplo por API. A gente avalia isso logo no começo e explica as possibilidades.",
+  },
+  {
+    question: "Meu sistema poderá receber novas funcionalidades?",
+    answer:
+      "Sim. O software pode evoluir junto com o negócio. Cada nova funcionalidade é planejada e orçada conforme a necessidade.",
+  },
+  {
+    question: "Vocês desenvolvem aplicativos e produtos digitais?",
+    answer:
+      "Sim. A gente desenvolve aplicativos, plataformas SaaS, portais e outros produtos digitais, da definição da ideia até a publicação e a evolução.",
+  },
+  {
+    question: "Vocês atendem empresas de outras cidades?",
+    answer:
+      "Sim. A base comercial da Kodar fica em Piracicaba (SP), e o atendimento é para empresas de todo o Brasil, com reuniões por vídeo e conversa pelo WhatsApp.",
   },
 ];

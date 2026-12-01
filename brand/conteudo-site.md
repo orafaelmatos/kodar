@@ -1,104 +1,125 @@
-# Conteúdo do site (referência)
+# Conteúdo do site
 
-Estrutura e textos aprovados no rascunho da home de kodarsoft.com. É um ponto de partida para o desenvolvimento: ajuste os textos conforme o [tom de voz](tom-de-voz.md) e confirme as promessas marcadas em [posicionamento.md](posicionamento.md).
+Estrutura, textos, estratégia de conversão e SEO da landing page de kodarsoft.com. Os textos implementados ficam em `src/content/` e `src/components/sections/`; este documento explica **o porquê** de cada bloco e é a referência para mudanças.
 
-**Contato principal:** WhatsApp com a mensagem pronta "Olá, Kodar! Quero conversar sobre um projeto." (`src/config/site.ts`). Ele aparece no menu, no hero, nos serviços, no bloco final e no rodapé.
+- Estratégia, público e pilares: [posicionamento.md](posicionamento.md)
+- Como escrever: [tom-de-voz.md](tom-de-voz.md)
+- Regras comerciais (interno): [`docs/MODELO-COMERCIAL.md`](../docs/MODELO-COMERCIAL.md)
 
-## Aplicação na versão atual (tema escuro, 3D)
+## Jornada da página
 
-A landing page foi refeita com foco em conversão. Produtos: **landing pages, sites e sistemas sob medida** (de CRM a ERP). Automação e IA aparecem dentro de sistemas. Textos implementados em `src/content/` e `src/components/sections/`.
+A ordem segue o raciocínio do visitante: **o que é → isso é para mim? → o que pode ser feito → dá para confiar → como funciona → e depois? → quem é → dúvidas → conversa**.
 
-1. **Hero:** título "Sites que ninguém esquece. Feitos para vender."; texto sobre desenhar do zero para transformar visita em cliente; botões "Conte seu projeto" (WhatsApp) e "Ver o que a gente faz"; arco de objetos 3D acima do título.
-2. **Faixa em movimento** com o que a Kodar constrói.
-3. **O que a gente constrói** (`#produtos`): "Desenhado do zero, até o último detalhe." Vitrine única com três abas (Landing pages, Sites, Sistemas sob medida) que avançam sozinhas. Cada aba mostra o texto, os itens e uma prévia de um site fictício (clínica, escritório de arquitetura, sistema de gestão).
-4. **Por que converte** (`#conversao`): "Bonito é o mínimo. O site precisa vender." Funil visita → interesse → confiança → contato e seis cartões com mini animações, um por princípio.
-5. **A diferença** (`#diferenca`): "Ninguém confunde com template." Gerador de sites × Kodar.
-6. **Como funciona** (`#processo`): "Da ideia ao site no ar, em quatro etapas." Linha do tempo: conversa, proposta, design e código, lançamento, cada uma com o que você recebe.
-7. **Dúvidas** (`#duvidas`) e **chamada final** "Seu próximo cliente está procurando você agora.", com o símbolo da marca.
-8. Botão fixo de WhatsApp depois do hero.
+| # | Seção | Âncora | Pergunta que responde | Arquivo de conteúdo |
+| --- | --- | --- | --- | --- |
+| — | Header | — | Onde estou e como falo com alguém? | `src/config/site.ts` (`nav`, `cta`) |
+| — | Hero | `#inicio` | O que a Kodar faz, para quem e qual o próximo passo? | `Hero.tsx` |
+| — | Faixa em movimento | — | Que tipo de coisa ela constrói? | `content/solutions.ts` (`capabilities`) |
+| 01 | Por onde começar | `#necessidades` | Isso tem a ver com o meu negócio? | `content/needs.ts` |
+| 02 | Soluções | `#solucoes` | O que pode ser construído? | `content/solutions.ts` |
+| 03 | Projetos | `#projetos` | Já fizeram isso antes? Como fica na prática? | `content/projects.ts` |
+| 04 | Diferenciais | `#diferenciais` | Por que a Kodar? | `content/approach.ts` (`differentials`) |
+| 05 | Como funciona | `#como-funciona` | Como é o processo? Preciso chegar com tudo pronto? | `content/approach.ts` (`steps`) |
+| 06 | Parceria | `#parceria` | E depois da entrega? | `content/approach.ts` (`partnership`) |
+| 07 | Sobre | `#sobre` | Quem está por trás? Atendem a minha cidade? | `content/approach.ts` (`about`) |
+| 08 | Dúvidas | `#duvidas` | Quanto custa, quanto tempo, tem mensalidade? | `content/faq.ts` |
+| — | Chamada final | `#contato` | Como começo? | `FinalCta.tsx` |
+| — | Rodapé | — | Contato, navegação e abrangência | `Footer.tsx` |
 
-O topo usa só o wordmark (o "k" já carrega o colchete); o símbolo aparece no rodapé, na chamada final e no favicon. A seção sobre o fundador saiu da página; o slogan continua no rodapé.
+Botão fixo de WhatsApp aparece depois do hero.
 
-Prazos, orçamento em 1 dia útil e suporte incluso continuam fora da página até serem confirmados. As seções abaixo são o rascunho original, mantido como referência.
+## Textos de referência
 
-## 1. Menu (fixo no topo)
+### Header
 
-- Logo horizontal
-- Links: Serviços · Projetos · Sobre · Dúvidas
-- Botão primário: **Falar no WhatsApp**
-- No celular, os links ficam atrás de um ícone de menu.
+- Links: Soluções · Projetos · Como funciona · Sobre · Dúvidas.
+- CTA: **Conversar sobre meu projeto**. No celular, os links e o CTA ficam atrás do botão de menu.
+- O topo usa só o wordmark; o símbolo aparece no rodapé, na chamada final e no favicon.
 
-## 2. Hero
+### Hero
 
-- **Rótulo:** SITES · SISTEMAS · AUTOMAÇÃO · IA
+- **Rótulo:** SOFTWARE HOUSE · DESENVOLVIMENTO SOB MEDIDA
+- **Título:** Software sob medida para o seu negócio ir além.
+  - Junta o posicionamento ("software sob medida para negócios que querem evoluir") com a direção criativa sugerida ("A gente constrói o software para ir além"), deixando claro em uma linha que a Kodar **desenvolve software**.
+- **Texto:** A gente desenvolve sistemas, aplicativos e soluções digitais que melhoram processos, potencializam vendas e tiram ideias do papel.
+- **Botões:** Conversar sobre meu projeto (WhatsApp) · Conhecer as soluções (âncora).
+- **Nota:** Da primeira ideia à evolução do seu negócio.
+- **Visual:** cena 3D com o caminho do negócio ao software (conversa, clique, interface de sistema, colchete da marca, gráfico, banco de dados e automação). O texto está no HTML e não depende da cena.
+
+### 01 · Por onde começar
+
+- **Título:** O que você quer melhorar no seu negócio?
+- **Texto:** Você não precisa saber qual sistema quer. Comece pelo que está travando ou pelo que você quer fazer crescer.
+- Cinco situações (problemas e ambições), cada uma levando ao pilar de soluções correspondente: organizar processos; vender mais e atender melhor; centralizar informações; automatizar e conectar sistemas; tirar uma ideia do papel.
+- Link de escape: "Não se viu aqui? Conte o que você precisa".
+
+### 02 · Soluções
+
+- **Título:** Diferentes desafios. Software feito para cada um.
+- Vitrine com quatro abas, uma por pilar (ordem: Gestão e eficiência, Vendas e crescimento, Produtos digitais, Automação e inteligência). Cada aba tem benefício, descrição, exemplos, um link de WhatsApp com mensagem própria e uma interface ilustrativa.
+- Legenda obrigatória: "Interfaces ilustrativas. Nomes e números são exemplos."
+- Sites e landing pages aparecem dentro de "Vendas e crescimento", sem aba própria.
+
+### 03 · Projetos
+
+- **Com projeto real publicado:** "Projetos que já saíram do papel." O projeto aparece em destaque, com selo de status ("Em produção"), contexto, necessidade, solução, funcionalidades, benefícios qualitativos, imagens reais e, se houver, link de demonstração.
+- **Sem projeto real publicado (estado atual):** "Como uma necessidade vira software." Três **cenários ilustrativos** numa tabela com as mesmas colunas (projeto, necessidade, o que é construído, o que muda) e um selo único "Cenários ilustrativos", sem empresas reais.
+- Regras: [`src/content/projects.ts`](../src/content/projects.ts) e checklist em [`docs/ROADMAP.md`](../docs/ROADMAP.md). O build falha se um projeto marcado como publicado tiver campos pendentes.
+
+### 04 · Diferenciais
+
+- **Título:** Mais do que desenvolver. Entender, construir e evoluir.
+- **Texto:** reforça que a Kodar recomenda o que faz sentido, inclusive uma solução mais simples.
+- Dois diferenciais principais em destaque (entender o negócio; executar da ideia à produção) e três de apoio (desenvolvimento personalizado, atendimento próximo, continuidade depois da entrega).
+- Substitui a antiga comparação com geradores de sites. Não compare com concorrentes.
+
+### 05 · Como funciona
+
+- **Título:** Da primeira conversa ao software funcionando.
+- **Texto:** Você não precisa chegar com tudo definido.
+- Etapas: Entendimento · Planejamento · Desenvolvimento · Implantação · Acompanhamento, todas com a mesma estrutura (ícone, título, texto e "Você recebe"), sem numeração.
+
+### 06 · Parceria
+
+- **Título:** Seu negócio evolui. Seu software também pode.
+- Cinco benefícios de ter a Kodar depois da implantação e uma nota obrigatória: o que entra no acompanhamento é definido em contrato; novas funcionalidades e ampliações são combinadas à parte.
+- Visual: histórico de versões ilustrativo (v1.0 → v2.0), identificado como exemplo.
+
+### 07 · Sobre
+
 - **Título:** Tecnologia com gente por trás.
-- **Texto:** A gente desenvolve sites, sistemas sob medida e automações com IA para sua empresa crescer. E explica cada passo sem complicar.
-- **Botões:** Conte seu projeto (primário, WhatsApp) · Ver projetos (secundário, âncora)
-- **Prova:** Orçamento em até **1 dia útil**. Você fala direto com quem desenvolve.
-- **Visual:** painel `noite` com cinco colchetes `menta` e um cartão de código:
+- A Kodar como marca independente (sem foto ou biografia do fundador), o significado do nome, o jeito de trabalhar (entender, construir, acompanhar) e a abrangência: base em Piracicaba (SP) e região, atendimento em todo o Brasil.
+- Não informe tamanho de equipe, anos de mercado ou número de clientes.
 
-```js
-// seu próximo sistema
-const projeto = kodar.criar({
-  cliente: "sua empresa",
-  objetivo: "crescer",
-});
-```
+### 08 · Dúvidas
 
-## 3. Serviços (`#servicos`)
+Onze perguntas comerciais, em `src/content/faq.ts`. Respostas sem preço, prazo fixo ou condição contratual não definida. Também alimentam o JSON-LD `FAQPage`.
 
-- **Rótulo:** Serviços
-- **Título:** Do site ao sistema, do processo manual à IA.
-- **Texto:** Começamos pelo problema do seu negócio e escolhemos a tecnologia depois. Você recebe uma solução que a sua equipe consegue usar no dia seguinte.
-- **Quatro cards**, cada um com ícone, título, frase e três itens. O conteúdo está na tabela de serviços de [posicionamento.md](posicionamento.md).
+### Chamada final
 
-## 4. Projetos (`#projetos`), faixa `noite`
+- **Título:** O que a gente pode construir para o seu negócio?
+- **Texto:** Conte o que você precisa melhorar, resolver ou criar. A gente ajuda a transformar isso em uma solução de software.
+- **Botão:** Conversar sobre meu projeto.
 
-- **Rótulo:** Projetos
-- **Título:** O que a gente já tirou do papel.
-- **Texto:** Alguns trabalhos recentes, do primeiro rascunho ao sistema rodando.
-- **Cards de projeto:**
-  - imagem 16:10;
-  - tipo, no estilo `label` em menta (ex.: SISTEMA SOB MEDIDA);
-  - nome;
-  - uma frase com o problema e o resultado;
-  - tags de tecnologia ou entrega.
-- **Pendente:** os projetos reais. Para cada um, informe o nome, o tipo, a frase, as tags e uma imagem.
+### Rodapé
 
-## 5. Sobre (`#sobre`)
+Símbolo, assinatura, resumo da empresa, navegação, pilares, WhatsApp, abrangência ("Piracicaba (SP) e região · Atendimento em todo o Brasil") e o wordmark grande. E-mail, redes sociais e CNPJ ficam de fora até serem confirmados: não crie links sem destino real.
 
-- **Rótulo:** Sobre
-- **Título:** Uma software house do tamanho da sua conversa.
-- **Texto:**
-  - O nome Kodar vem de **codar**, o verbo que todo dev brasileiro usa para programar. A Kodar foi criada por **Rafael Soares Matos** para ser a parceira técnica que empresas pequenas e médias não encontravam: alguém que entende o negócio antes de escrever código.
-  - Aqui você não fala com um call center. Fala com quem vai desenvolver o seu projeto, do primeiro contato até o suporte depois da entrega.
-- **Três valores** (numerados `<01`, `<02`, `<03`):
-  - **Sem jargão:** a gente explica cada decisão em português claro.
-  - **Feito sob medida:** cada solução nasce do jeito que a sua empresa trabalha.
-  - **Junto depois da entrega:** suporte, ajustes e evolução contínua do que foi construído.
+## Estratégia de conversão
 
-## 6. Dúvidas (`#duvidas`), em acordeão
-
-1. **Quanto custa um projeto?** Depende do tamanho e do que o projeto precisa fazer. Depois de uma conversa rápida, você recebe um orçamento fechado em até 1 dia útil, sem surpresas no meio do caminho.
-2. **Quanto tempo leva para ficar pronto?** Um site costuma levar de 2 a 4 semanas. Sistemas e automações variam conforme o escopo, e o prazo vem definido no orçamento, com entregas parciais para você acompanhar.
-3. **Preciso entender de tecnologia?** Não. Você conta como a sua empresa funciona e o que quer melhorar. A parte técnica é com a gente, e cada etapa é explicada sem complicação.
-4. **Vocês dão suporte depois da entrega?** Sim. Todo projeto tem um período de suporte incluso e, depois dele, você pode contratar um plano mensal de manutenção e melhorias.
-5. **Atendem empresas de qualquer cidade?** Sim. O trabalho é todo remoto, com reuniões por vídeo e conversa pelo WhatsApp.
-
-## 7. Chamada final
-
-- Bloco `noite` com colchetes sangrando à direita.
-- **Título:** Vamos tirar sua ideia do papel?
-- **Texto:** Conte o que você precisa. A primeira conversa é sem compromisso.
-- **Botão:** Falar no WhatsApp.
-
-## 8. Rodapé
-
-- Logo, o slogan, os links das seções e o WhatsApp.
-- © ano Kodar · kodarsoft.com
+- **Objetivo único:** conversa qualificada pelo WhatsApp.
+- **CTA principal padronizado:** "Conversar sobre meu projeto", com a mensagem "Olá, Kodar! Gostaria de conversar sobre um projeto para o meu negócio." (`site.contact.whatsappMessage`). Aparece no header, no hero, ao fim de Projetos e na chamada final, além do botão fixo.
+- **CTAs contextuais:** cada pilar de soluções tem mensagem própria (ex.: "Quero automatizar processos e integrar sistemas"), para a conversa já começar qualificada.
+- **Pontos de decisão:** necessidades (identificação), soluções (interesse), projetos (confiança) e dúvidas (objeções) levam ao contato sem repetir botões grandes em toda seção.
+- **Analytics sem rastreador externo:** `src/lib/analytics.ts` registra `cta_click`, `whatsapp_click`, `solution_interest` e `project_interaction`, com seção de origem e UTM/referência quando existirem, em `window.dataLayer`. Nada é enviado para fora até uma ferramenta ser instalada (ver [`docs/ARQUITETURA.md`](../docs/ARQUITETURA.md)).
 
 ## SEO
 
-- **Título da página:** Kodar · Tecnologia com gente por trás.
-- **Descrição:** Kodar desenvolve sites, sistemas sob medida, automações e soluções com IA para empresas. Tecnologia com gente por trás.
-- Idioma `pt-BR`; imagem de compartilhamento já configurada.
+- **Title:** Kodar | Desenvolvimento de Software e Sistemas Sob Medida
+- **Description:** A Kodar desenvolve sistemas, aplicativos e soluções digitais sob medida para empresas que querem melhorar processos, potencializar vendas e transformar ideias em realidade. Atendimento em todo o Brasil.
+- Os dois ficam em `site.seo` (`src/config/site.ts`) e alimentam `<title>`, Open Graph, Twitter e JSON-LD.
+- **Termos trabalhados no texto, sem forçar:** software house, desenvolvimento de software, sistemas sob medida, desenvolvimento de aplicativos, software para empresas, automação de processos, sistemas personalizados, Piracicaba. Não há meta keywords.
+- **Hierarquia:** um `h1` (hero), um `h2` por seção, `h3` em abas, cartões e etapas.
+- **Técnico:** canonical `/`, `robots.txt` bloqueando `/demo/`, `sitemap.xml` só com a home, imagem de compartilhamento 1200×630 com texto alternativo (`opengraph-image.alt.txt`).
+- **Dados estruturados:** `ProfessionalService` (nome, descrição, telefone, cidade-base, área atendida, pilares) e `FAQPage`. Sem avaliações, preços ou números não verificáveis.
+- **Demos** (`/demo/*`) continuam `noindex` e fora do sitemap.

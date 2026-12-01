@@ -1,13 +1,14 @@
 # Kodar — instruções para agentes de IA
 
-Este é o repositório do site da **Kodar**, a software house de Rafael Soares Matos que desenvolve sites, sistemas sob medida, automação e IA aplicada para empresas. O slogan é "Tecnologia com gente por trás."
+Este é o repositório do site da **Kodar**, software house especializada em desenvolvimento sob medida e parceira tecnológica de empresas (sistemas, aplicativos, automação, IA aplicada e, também, sites). Posicionamento: "Software sob medida para negócios que querem evoluir." Assinatura: "Tecnologia com gente por trás."
 
 ## Leia antes de qualquer tarefa
 
-1. [`brand/README.md`](brand/README.md): resumo da marca e índice. **A pasta `brand/` é a fonte da verdade.**
+1. [`brand/README.md`](brand/README.md): resumo da marca e índice. **A pasta `brand/` é a fonte da verdade.** Estratégia em [`brand/posicionamento.md`](brand/posicionamento.md).
 2. [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md): stack, pastas e convenções.
 3. [`docs/ROADMAP.md`](docs/ROADMAP.md): o que construir a seguir.
-4. Para textos e seções do site: [`brand/conteudo-site.md`](brand/conteudo-site.md) e [`brand/tom-de-voz.md`](brand/tom-de-voz.md).
+4. Para textos e seções do site: [`brand/conteudo-site.md`](brand/conteudo-site.md) e [`brand/tom-de-voz.md`](brand/tom-de-voz.md). Para componentes: [`brand/design-system.md`](brand/design-system.md).
+5. Regras comerciais: [`docs/MODELO-COMERCIAL.md`](docs/MODELO-COMERCIAL.md). **Interno:** nunca copie preços ou faixas para a página, metadados ou `public/`.
 
 ## Regras da marca (obrigatórias)
 
@@ -28,10 +29,15 @@ Este é o repositório do site da **Kodar**, a software house de Rafael Soares M
 - **Grafismo:** `<Chevrons />`: colchetes `<` em menta sobre `noite`, no máximo 5, sangrando para fora do bloco.
 - **Tom de voz:**
   - pt-BR, fale com "você" e chame a Kodar de "a gente";
+  - negócio primeiro, tecnologia depois; a Kodar é software house, não agência de sites;
+  - CTA principal sempre "Conversar sobre meu projeto" (`site.cta.primary`);
   - frases curtas, sem jargão, sem emoji e sem exclamações exageradas;
   - escreva "IA" e "site".
 - **Dados de contato e links:** sempre de `src/config/site.ts` (use `whatsappUrl()`).
+- **Prova honesta:** nunca invente cliente, depoimento, avaliação, número ou resultado. Projetos reais só com `published: true` e checklist completo (`src/content/projects.ts`); exemplos sempre com selo "Cenário ilustrativo" ou legenda "Interfaces ilustrativas".
+- **Sem promessas comerciais não definidas:** preços, prazos, garantias, propriedade do código e cancelamento seguem `docs/MODELO-COMERCIAL.md`.
 - **Tema:** a landing page é só escura. Profundidade vem da cena 3D, de brilhos radiais de menta e de bordas `line`.
+- **Movimento e layout:** curvas e larguras pelos tokens `--motion-*` e `--layout-*`.
 - **Proibido:** gradientes azul-roxo ou de várias cores, ícones emoji, robôs 3D, fotos de banco de imagens genéricas, fontes fora das três da marca.
 
 ## Demos para clientes (`src/demos/`)

@@ -2,7 +2,9 @@ import type { CSSProperties } from "react";
 import { HeroScene } from "@/components/three/HeroScene";
 import { Button } from "@/components/ui/Button";
 import { SplitWords } from "@/components/ui/SplitWords";
-import { whatsappUrl } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { site, whatsappUrl } from "@/config/site";
+import { trackProps } from "@/lib/analytics";
 
 export function Hero() {
   return (
@@ -10,31 +12,39 @@ export function Hero() {
       <HeroScene />
       <div className="hero-art" aria-hidden="true" />
       <div className="container-page hero-copy">
+        <p className="hero-eyebrow label" data-in style={{ "--j": -1 } as CSSProperties}>
+          {site.category}
+        </p>
         <h1 id="hero-title" className="hero-title font-display">
           <SplitWords
             parts={[
-              "Sites que ninguém esquece.",
-              { text: "Feitos para", breakBefore: true },
-              { text: "vender.", className: "text-menta-forte" },
+              "Software sob medida",
+              { text: "para o seu negócio", breakBefore: true },
+              { text: "ir além.", className: "text-menta-forte" },
             ]}
           />
         </h1>
         <p className="hero-sub text-body-l" data-in style={{ "--j": 0 } as CSSProperties}>
-          Landing pages, sites e sistemas sob medida, desenhados do zero para transformar visita em cliente.
-          Sem template. Com gente de verdade por trás.
+          A gente desenvolve sistemas, aplicativos e soluções digitais que melhoram processos, potencializam
+          vendas e tiram ideias do papel.
         </p>
         <div className="hero-ctas" data-in style={{ "--j": 1 } as CSSProperties}>
           <Button
-            href={whatsappUrl("Olá, Kodar! Quero um site que traga clientes.")}
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
+            icon={<WhatsAppIcon width={18} height={18} />}
+            {...trackProps("cta_click", "hero")}
           >
-            Conte seu projeto
+            {site.cta.primary}
           </Button>
-          <Button href="#produtos" variant="secondary" icon={false}>
-            Ver o que a gente faz
+          <Button href="#solucoes" variant="secondary" icon={false}>
+            {site.cta.secondary}
           </Button>
         </div>
+        <p className="hero-note text-body-s" data-in style={{ "--j": 2 } as CSSProperties}>
+          Da primeira ideia à evolução do seu negócio.
+        </p>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 
-type Part = string | { text: string; className?: string; breakBefore?: boolean };
+export type Part = string | { text: string; className?: string; breakBefore?: boolean };
 
 /**
  * Quebra um texto em palavras para animar uma a uma (entrada do hero e títulos de seção).
@@ -18,7 +18,14 @@ export function SplitWords({ parts, start = 0 }: { parts: readonly Part[]; start
         const words = text.split(/\s+/).filter(Boolean);
         return (
           <Fragment key={partIndex}>
-            {breakBefore ? <br /> : partIndex > 0 ? " " : null}
+            {breakBefore ? (
+              <>
+                {" "}
+                <br />
+              </>
+            ) : partIndex > 0 ? (
+              " "
+            ) : null}
             {words.map((word, wordIndex) => {
               const style = { "--i": index++ } as CSSProperties;
               return (

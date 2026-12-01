@@ -3,8 +3,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 /**
- * Cena 3D do hero: um arco de objetos em cromado, vidro e menta (o que a Kodar constrói:
- * conversa, clique, site, o colchete da marca, resultado, dados e automação), ligados por
+ * Cena 3D do hero: um arco de objetos em cromado, vidro e menta (o caminho do negócio ao software:
+ * conversa, clique, interface de sistema, o colchete da marca, resultado, dados e automação), ligados por
  * uma linha de luz que corre de um lado ao outro, sobre um fluido de luz menta ao fundo.
  * Todas as cores vêm das variáveis da marca (src/styles/tokens.css).
  */
@@ -191,7 +191,7 @@ function createBuilders(keep: Keep) {
     return group;
   }
 
-  function browserWindow(m: Materials) {
+  function appWindow(m: Materials) {
     const group = new THREE.Group();
     group.add(new THREE.Mesh(extrude(roundedRect(1.45, 1.05, 0.16), 0.08, 0.04), m.glass));
     const dot = keep(new THREE.SphereGeometry(0.05, 20, 12));
@@ -200,13 +200,19 @@ function createBuilders(keep: Keep) {
       mesh.position.set(-0.56 + index * 0.15, 0.37, 0.1);
       group.add(mesh);
     });
-    const headline = new THREE.Mesh(keep(new RoundedBoxGeometry(0.8, 0.12, 0.06, 3, 0.03)), m.chrome);
-    headline.position.set(-0.2, 0.12, 0.1);
-    const sub = new THREE.Mesh(keep(new RoundedBoxGeometry(0.55, 0.08, 0.05, 3, 0.03)), m.chrome);
-    sub.position.set(-0.32, -0.06, 0.1);
-    const cta = new THREE.Mesh(keep(new RoundedBoxGeometry(0.38, 0.14, 0.07, 3, 0.06)), m.mint);
-    cta.position.set(-0.4, -0.28, 0.11);
-    group.add(headline, sub, cta);
+    // Interface de sistema: menu lateral, dois indicadores e uma barra de progresso em menta.
+    const sidebar = new THREE.Mesh(keep(new RoundedBoxGeometry(0.2, 0.66, 0.05, 3, 0.03)), m.chrome);
+    sidebar.position.set(-0.53, -0.09, 0.1);
+    const tile = keep(new RoundedBoxGeometry(0.42, 0.24, 0.06, 3, 0.04));
+    const kpiA = new THREE.Mesh(tile, m.chrome);
+    kpiA.position.set(-0.13, 0.12, 0.1);
+    const kpiB = new THREE.Mesh(tile, m.chrome);
+    kpiB.position.set(0.37, 0.12, 0.1);
+    const progress = new THREE.Mesh(keep(new RoundedBoxGeometry(0.62, 0.1, 0.07, 3, 0.05)), m.mint);
+    progress.position.set(-0.03, -0.16, 0.11);
+    const row = new THREE.Mesh(keep(new RoundedBoxGeometry(0.92, 0.07, 0.05, 3, 0.03)), m.chrome);
+    row.position.set(0.12, -0.33, 0.1);
+    group.add(sidebar, kpiA, kpiB, progress, row);
     return group;
   }
 
@@ -274,7 +280,7 @@ function createBuilders(keep: Keep) {
     return group;
   }
 
-  return { chatBubble, cursor, browserWindow, chevron, chart, database, toggle };
+  return { chatBubble, cursor, appWindow, chevron, chart, database, toggle };
 }
 
 type Piece = {
@@ -403,7 +409,7 @@ export async function createHeroScene(canvas: HTMLCanvasElement, container: HTML
   const specs = [
     { make: build.chatBubble, angle: 152, z: -0.2, scale: 0.92, yaw: 0.45 },
     { make: build.cursor, angle: 133, z: 0.25, scale: 0.95, yaw: 0.3 },
-    { make: build.browserWindow, angle: 112, z: -0.1, scale: 1.05, yaw: 0.22 },
+    { make: build.appWindow, angle: 112, z: -0.1, scale: 1.05, yaw: 0.22 },
     { make: build.chevron, angle: 90, z: 0.3, scale: 1.12, yaw: 0 },
     { make: build.chart, angle: 68, z: -0.1, scale: 1.0, yaw: -0.25 },
     { make: build.database, angle: 47, z: 0.2, scale: 0.92, yaw: -0.3 },

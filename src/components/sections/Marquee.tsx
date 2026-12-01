@@ -1,4 +1,4 @@
-import { capabilities } from "@/content/products";
+import { capabilities } from "@/content/solutions";
 
 /** Faixa em movimento com tudo o que a Kodar constrói. Pausa com o controle de movimento. */
 export function Marquee() {
