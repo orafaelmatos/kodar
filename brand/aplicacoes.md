@@ -6,7 +6,7 @@
   - `assets/social/avatar-1080.png`: fundo `noite`, a versão principal. Use em Instagram, LinkedIn e WhatsApp.
   - `assets/social/avatar-1080-claro.png`: fundo `papel`, haste `noite`. Use só onde o fundo escuro some.
 - O quadrado vai cheio, sem cantos arredondados: a rede faz o recorte em círculo.
-- **Bio sugerida:** "Sites, sistemas e IA para empresas. Tecnologia com gente por trás."
+- **Bio sugerida:** "Software sob medida para negócios que querem evoluir. Tecnologia com gente por trás."
 
 ## Imagem de compartilhamento (Open Graph)
 

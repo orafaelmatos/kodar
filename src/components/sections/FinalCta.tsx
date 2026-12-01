@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { site, whatsappUrl } from "@/config/site";
+import { trackProps } from "@/lib/analytics";
 
 export function FinalCta() {
   return (
@@ -20,11 +21,11 @@ export function FinalCta() {
               <p className="label text-menta-forte">Vamos conversar</p>
             </div>
             <h2 id="cta-title" className="font-display text-display-l">
-              Seu próximo cliente está procurando você agora.
+              O que a gente pode construir para o seu negócio?
             </h2>
             <p className="text-body-l text-ink-muted">
-              Conte o que você precisa. A primeira conversa é sem compromisso e você fala direto com quem vai
-              desenvolver.
+              Conte o que você precisa melhorar, resolver ou criar. A gente ajuda a transformar isso em uma
+              solução de software.
             </p>
             <div className="cta-actions">
               <Button
@@ -32,8 +33,9 @@ export function FinalCta() {
                 target="_blank"
                 rel="noopener noreferrer"
                 icon={<WhatsAppIcon width={18} height={18} />}
+                {...trackProps("cta_click", "contato")}
               >
-                Falar no WhatsApp
+                {site.cta.primary}
               </Button>
               <p className="text-body-s text-ink-muted">
                 ou chame no <span className="font-mono text-ink">{site.contact.whatsappDisplay}</span>

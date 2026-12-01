@@ -1,25 +1,36 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, MapPin } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { site, whatsappUrl } from "@/config/site";
+import { solutions } from "@/content/solutions";
 
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container-page">
         <div className="footer-top">
-          <div>
+          <div className="footer-brand">
             <Logo variant="symbol" className="size-14" />
-            <p className="mt-4 text-body-s text-ink-muted">{site.slogan}</p>
+            <p className="font-display text-title">{site.slogan}</p>
+            <p className="text-body-s text-ink-muted">{site.summary}</p>
           </div>
-          <nav aria-label="Navegação do rodapé" className="footer-nav">
+          <nav aria-label="Navegação do rodapé" className="footer-col">
+            <p className="label text-ink-muted">Navegação</p>
             {site.nav.map((item) => (
-              <a key={item.href} href={item.href} className="text-body-s text-ink-muted hover:text-ink">
+              <a key={item.href} href={item.href} className="footer-link text-body-s">
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="footer-contact">
-            <p className="label text-ink-muted">WhatsApp</p>
+          <div className="footer-col">
+            <p className="label text-ink-muted">Soluções</p>
+            {solutions.map((solution) => (
+              <a key={solution.id} href={`#solucao-${solution.id}`} className="footer-link text-body-s">
+                {solution.title}
+              </a>
+            ))}
+          </div>
+          <div className="footer-col">
+            <p className="label text-ink-muted">Contato</p>
             <a
               href={whatsappUrl()}
               target="_blank"
@@ -28,6 +39,14 @@ export function Footer() {
             >
               {site.contact.whatsappDisplay}
             </a>
+            <p className="footer-place text-body-s text-ink-muted">
+              <MapPin size={16} aria-hidden="true" />
+              <span>
+                {site.location.base}
+                <br />
+                {site.location.coverage}
+              </span>
+            </p>
           </div>
         </div>
         <div className="footer-wordmark" aria-hidden="true">
@@ -35,7 +54,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom text-body-s text-ink-muted">
           <p>
-            © {new Date().getFullYear()} {site.name}. Design e código, com cuidado.
+            © {new Date().getFullYear()} {site.name}. Software house · desenvolvimento sob medida.
           </p>
           <a href="#inicio" className="inline-flex items-center gap-2 hover:text-ink">
             Voltar ao início <ArrowUp size={14} aria-hidden="true" />

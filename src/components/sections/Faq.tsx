@@ -1,27 +1,25 @@
 import { ArrowUpRight, Plus } from "lucide-react";
 import { whatsappUrl } from "@/config/site";
 import { faq } from "@/content/faq";
-import { SplitWords } from "@/components/ui/SplitWords";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function Faq() {
   return (
     <section id="duvidas" className="section" aria-labelledby="faq-title">
       <div className="container-page faq-layout">
         <div>
-          <p className="section-eyebrow label" data-reveal>
-            <span>05</span> Dúvidas
-          </p>
-          <h2 id="faq-title" className="reveal-words font-display text-display-l" data-reveal>
-            <SplitWords parts={["A gente já te adianta."]} />
-          </h2>
-          <p className="section-lead text-body text-ink-muted" data-reveal>
-            Ficou com outra dúvida? Manda pra gente. Quem responde é quem desenvolve.
-          </p>
+          <SectionHeader
+            eyebrow="Dúvidas"
+            titleId="faq-title"
+            align="start"
+            title={["Perguntas que", { text: "costumam aparecer.", className: "text-ink-muted" }]}
+            lead="Ficou com outra dúvida? Manda pra gente. Quem responde é quem constrói."
+          />
           <a
             href={whatsappUrl("Olá, Kodar! Tenho uma dúvida sobre um projeto.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-link mt-6"
+            className="text-link"
           >
             Perguntar no WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
           </a>

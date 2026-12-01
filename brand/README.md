@@ -7,8 +7,11 @@ Tudo o que define a marca Kodar, organizado para quem desenvolve o site (pessoas
 | | |
 | --- | --- |
 | **Nome** | Kodar (vem de *codar*, "programar" no jeito brasileiro) |
-| **O que faz** | Sites, sistemas sob medida, automação e IA aplicada para empresas |
-| **Slogan** | Tecnologia com gente por trás. |
+| **Categoria** | Software house especializada em desenvolvimento sob medida |
+| **Posicionamento** | Software sob medida para negócios que querem evoluir. |
+| **Papel** | Parceira tecnológica de empresas, da ideia à evolução do software |
+| **Pilares** | Gestão e eficiência · Vendas e crescimento · Produtos digitais · Automação e inteligência |
+| **Assinatura** | Tecnologia com gente por trás. |
 | **Personalidade** | Próxima e humana no jeito de falar; futurista no jeito de parecer |
 | **Logo** | Colchete: o braço do "k" é um `<` em menta, solto da haste |
 | **Cores-chave** | noite `#0D1424` · menta `#14C9A1` · coral `#FF6B4A` (pouco) |
@@ -20,7 +23,7 @@ Tudo o que define a marca Kodar, organizado para quem desenvolve o site (pessoas
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| [posicionamento.md](posicionamento.md) | Essência, público, proposta de valor, serviços, diferenciais |
+| [posicionamento.md](posicionamento.md) | **Estratégia:** propósito, missão, visão, valores, posicionamento, público e ICP, pilares, diferenciais, comunicação |
 | [tom-de-voz.md](tom-de-voz.md) | Como a Kodar escreve, slogans, exemplos e glossário |
 | [logo.md](logo.md) | Logo Colchete: versões, área de proteção, tamanhos, o que não fazer |
 | [cores.md](cores.md) | Paleta, tokens, contrastes e proporções |
@@ -29,8 +32,23 @@ Tudo o que define a marca Kodar, organizado para quem desenvolve o site (pessoas
 | [movimento.md](movimento.md) | Direção de animação, interação, acessibilidade e escultura 3D |
 | [iconografia.md](iconografia.md) | Estilo de ícones |
 | [aplicacoes.md](aplicacoes.md) | Cartão, assinatura de e-mail, avatar e imagem de compartilhamento |
-| [conteudo-site.md](conteudo-site.md) | Estrutura e textos de referência do site |
-| [tokens.json](tokens.json) | **Fonte única dos tokens** (cores, tipografia, espaço, cantos) |
+| [design-system.md](design-system.md) | Direção visual, tokens, breakpoints, componentes e estados |
+| [conteudo-site.md](conteudo-site.md) | Jornada da landing page, textos, estratégia de conversão e SEO |
+| [tokens.json](tokens.json) | **Fonte única dos tokens** (cores, tipografia, espaço, cantos, movimento, layout) |
+
+Modelo comercial e valores de referência ficam em [`docs/MODELO-COMERCIAL.md`](../docs/MODELO-COMERCIAL.md), um documento interno que não é servido pelo site.
+
+## Fonte da verdade por assunto
+
+| Assunto | Documento |
+| --- | --- |
+| Quem a Kodar é, para quem, o que oferece | [posicionamento.md](posicionamento.md) |
+| Como a Kodar escreve | [tom-de-voz.md](tom-de-voz.md) |
+| O que a página diz e por quê | [conteudo-site.md](conteudo-site.md) |
+| Preços, mensalidade e pendências contratuais | [`docs/MODELO-COMERCIAL.md`](../docs/MODELO-COMERCIAL.md) |
+| Como a interface é montada | [design-system.md](design-system.md) |
+| Valores de cor, fonte, espaço e movimento | [tokens.json](tokens.json) |
+| Textos implementados | `src/content/` e `src/config/site.ts` |
 
 ## Arquivos
 

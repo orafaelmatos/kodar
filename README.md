@@ -1,12 +1,12 @@
 # Kodar
 
-Site da **Kodar**, a software house que desenvolve sites, sistemas sob medida, automação e IA aplicada para empresas.
+Site da **Kodar**, software house especializada em desenvolvimento sob medida: sistemas, aplicativos, automações e soluções digitais para empresas, como parceira tecnológica da ideia à evolução do software.
 
 > Tecnologia com gente por trás.
 
 Este repositório reúne a landing page institucional e todo o material da marca Kodar. Os sites de clientes são desenvolvidos em projetos e repositórios próprios.
 
-Landing page em tema escuro, com cena 3D interativa no hero (Three.js), vitrine dos produtos (landing pages, sites e sistemas sob medida) com prévias animadas, princípios de conversão com mini animações, comparação com geradores de sites, linha do tempo do processo e dúvidas frequentes. Os contatos abrem o WhatsApp **(19) 99582-8704**, com mensagens específicas por produto. A identidade da marca está organizada em [`brand/`](brand/). Os mockups são ilustrativos: nomes e números neles não representam clientes reais.
+Landing page em tema escuro, com cena 3D interativa no hero (Three.js), seção de necessidades do negócio, vitrine dos quatro pilares de soluções com interfaces animadas, projetos (cenários ilustrativos até haver projetos reais autorizados), diferenciais, processo em cinco etapas, parceria depois da entrega, sobre a Kodar e dúvidas comerciais. Os contatos abrem o WhatsApp **(19) 99582-8704**, com o CTA "Conversar sobre meu projeto" e mensagens específicas por pilar. A estratégia e a identidade da marca estão em [`brand/`](brand/). As interfaces são ilustrativas: nomes e números nelas não representam clientes reais.
 
 ## Começar
 
@@ -21,10 +21,12 @@ npm run dev        # http://localhost:3000
 
 | Onde | O quê |
 | --- | --- |
-| [`brand/`](brand/README.md) | **Marca:** posicionamento, tom de voz, logo, cores, tipografia, grafismo, aplicações, conteúdo do site, tokens, logos e fontes |
+| [`brand/`](brand/README.md) | **Marca:** estratégia e posicionamento, tom de voz, design system, logo, cores, tipografia, grafismo, aplicações, conteúdo do site, tokens, logos e fontes |
 | [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | Stack, pastas, fluxo dos tokens e convenções de código |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Próximos passos e pendências |
-| `src/config/site.ts` | Nome, slogan, navegação, contatos e WhatsApp |
+| [`docs/MODELO-COMERCIAL.md`](docs/MODELO-COMERCIAL.md) | Modelo comercial e pendências contratuais (interno) |
+| `src/config/site.ts` | Nome, assinatura, SEO, navegação, CTA, contatos e WhatsApp |
+| `src/content/` | Textos da landing: necessidades, soluções, projetos, jeito de trabalhar e dúvidas |
 | `src/components/brand/` | `<Logo />` e `<Chevrons />` (grafismo) |
 | `src/styles/tokens.css` | Gerado a partir de `brand/tokens.json` (não edite) |
 | [`AGENTS.md`](AGENTS.md) | Instruções para agentes de IA (Claude Code, Cursor, Copilot…) |
@@ -55,7 +57,7 @@ NEXT_PUBLIC_SITE_URL=https://seu-dominio.com npm run build
 npm start
 ```
 
-Os dados de contato ficam em `src/config/site.ts`. E-mail e redes sociais não confirmados não aparecem na página. Prazos, condições de suporte e projetos reais continuam como pendências em [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Os dados de contato ficam em `src/config/site.ts`. E-mail e redes sociais não confirmados não aparecem na página. Projetos reais e condições contratuais continuam como pendências em [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Licenças
 

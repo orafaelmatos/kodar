@@ -30,6 +30,9 @@ const darkVarsFlat = darkVars.map((l) => l.slice(2));
 
 const spacing = tokens.spacing.tokens.map((t) => decl(t.name, t.value));
 const radius = tokens.radius.tokens.map((t) => decl(t.name, t.value));
+// Movimento e layout: só variáveis CSS (--motion-*, --layout-*), sem utilitários do Tailwind.
+const motion = (tokens.motion?.tokens ?? []).map((t) => decl(t.name, t.value));
+const layout = (tokens.layout?.tokens ?? []).map((t) => decl(t.name, t.value));
 
 // Famílias: as fontes são carregadas por next/font (src/config/fonts.ts),
 // que expõe --font-sora, --font-dm-sans e --font-jetbrains-mono.
@@ -55,6 +58,8 @@ const css = `/* Kodar — gerado de brand/tokens.json por scripts/build-brand.mj
 ${lightVars.join("\n")}
 ${spacing.join("\n")}
 ${radius.join("\n")}
+${motion.join("\n")}
+${layout.join("\n")}
 }
 
 /* 2. Tema escuro: segue o sistema, a menos que data-theme="light" force o claro */

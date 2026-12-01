@@ -27,8 +27,8 @@ Cada estilo vira uma classe do Tailwind com tamanho, altura de linha, peso e esp
 `h1`, `h2` e `h3` já usam Sora por padrão (`globals.css`). Exemplo:
 
 ```tsx
-<span className="label text-menta-forte">Serviços</span>
-<h2 className="text-display-l">Do site ao sistema, do processo manual à IA.</h2>
+<span className="label text-menta-forte">Soluções</span>
+<h2 className="text-display-l">Diferentes desafios. Software feito para cada um.</h2>
 <p className="text-body-l text-ink-muted">…</p>
 ```
 
@@ -46,5 +46,7 @@ Na landing page animada, o hero usa três linhas com Sora, entreletra mais fecha
 O logotipo grande do rodapé continua sendo o SVG oficial pelo componente `<Logo />`.
 
 ## Títulos grandes em peso regular
+
+Na landing page, use o componente `SectionHeader` (`src/components/ui/SectionHeader.tsx`), que já aplica eyebrow, `h2` e texto de apoio.
 
 Títulos grandes usam Sora **400** com espaçamento negativo (−0.03em a −0.04em) e entrelinha curta. O peso leve em tamanho grande passa sofisticação; o contraste vem do tamanho, não do negrito. No site, as palavras do hero e dos títulos de seção entram uma a uma, com desfoque (`SplitWords`).

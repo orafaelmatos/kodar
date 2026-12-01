@@ -26,6 +26,15 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-pill: 999px;
+  --motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease-reveal: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --motion-fast: 0.3s;
+  --motion-base: 0.5s;
+  --motion-slow: 0.9s;
+  --layout-container: 1200px;
+  --layout-header: 1280px;
+  --layout-text: 40rem;
 }
 
 /* 2. Tema escuro: segue o sistema, a menos que data-theme="light" force o claro */
